@@ -150,7 +150,8 @@ void BeamSolver::ODE(double tgam,double tthet) {
         ctmp += rpart[i] * complex<double>(cos(rharm[i] * tthet), -sin(rharm[i] * tthet));
     }
     double btper0 = btpar + ztemp1 * ctmp.real();   //perpendicular velocity
-    double btpar0 = sqrt(1. - btper0 / (tgam * tgam));     //parallel velocity
+    double xpar = btper0 / (tgam * tgam);
+    double btpar0 = sqrt(1. - xpar);     //parallel velocity
 #ifdef G4_DBGDIAG
     // CL: detect negative radicands as NaN theta values can be the result
     double btpar0_sq=1.-btper0/(tgam*tgam);     //(parallel velocity)^2
@@ -158,7 +159,9 @@ void BeamSolver::ODE(double tgam,double tthet) {
       cout << "DBGDIAG(BeamSolver::ODE): error, negative radicand detected" << endl;
     }
 #endif
-    k2pp += xks * (1. - 1. / btpar0) + xku;             //dtheta/dz
+    // 1 - 1/btpar0 = -xpar/(btpar0*(1 + btpar0)): the same number without the
+    // subtraction of two values that agree to about eight digits
+    k2pp += xku - xks * xpar / (btpar0 * (1. + btpar0));             //dtheta/dz
     k2gg += ctmp.imag() / btpar0 / tgam - ez;         //dgamma/dz
 }
 
