@@ -91,7 +91,9 @@ jobs:
       - name: prepare Python environment for steady-state test simulation
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          # The newest Python for which h5py publishes wheels. Under a newer one
+          # pip builds h5py from source, which fails against Homebrew's hdf5-mpi.
+          python-version: "3.14"
       - name: install Python dependencies
         run: |
           python -m pip install --upgrade pip
