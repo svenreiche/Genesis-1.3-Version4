@@ -1,0 +1,38 @@
+# A steady-state field injected at an angle, on a grid with an odd number of
+# points. The beam current is negligible, so the field keeps the angle it was
+# given and the pointing in the output has to be that angle. See compare.py.
+
+&setup
+rootname=odd
+lattice=lattice.lat
+beamline=FEL
+lambda0=1e-10
+gamma0=11357.82
+delz=0.1
+shotnoise=0
+field_global_stat=true
+&end
+
+&lattice
+zmatch=9.5
+&end
+
+&field
+power=5e3
+dgrid=2e-4
+ngrid=51
+waist_size=30e-6
+xangle=1e-6
+yangle=-5e-7
+&end
+
+&beam
+current=1e-3
+delgam=1.0
+ex=4e-7
+ey=4e-7
+&end
+
+&track
+zstop=1.0
+&end

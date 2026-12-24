@@ -73,6 +73,15 @@ benchmark.
 
 ## Cases
 
+### `farfield-pointing`
+
+Requires that a field injected at an angle is reported with that angle as its
+`xpointing` and `ypointing`. It is run on a grid with an odd and with an even
+number of points, because the modes of the transform behind these two quantities
+are centred differently on the two.
+
+The case runs on a single rank and needs no launcher.
+
 ### `field-import`
 
 Requires that a field dump read back with `&importfield` is the field which was
