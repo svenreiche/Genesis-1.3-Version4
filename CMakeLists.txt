@@ -185,6 +185,11 @@ target_include_directories(genesis13
 	${CMAKE_CURRENT_BINARY_DIR}/include
 )
 
+# The sources include hdf5.h and mpi.h, so the library takes the include
+# directories of the imported targets. HDF5_C_INCLUDE_DIRS alone is not
+# enough: an HDF5 found through its own CMake package may leave it empty.
+target_link_libraries(genesis13 PUBLIC ${_libraries})
+
 
 # add optional macro definitions
 if (TARGET PkgConfig::FFTW)

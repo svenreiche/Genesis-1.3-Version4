@@ -12,6 +12,13 @@ jobs:
     defaults:
       run:
         shell: bash
+    env:
+      # conda-forge's MPICH communicates through UCX, which probes every
+      # network device of the runner. On runners with a MANA adapter that
+      # probe fails (uct_iface_open(ud_verbs/mana_0:1): Address not valid)
+      # and MPI_Init aborts. The jobs run on one node, so UCX is restricted
+      # to TCP, shared memory and self.
+      UCX_TLS: tcp,sm,self
     strategy:
       fail-fast: false
       matrix:
