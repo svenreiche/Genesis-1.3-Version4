@@ -299,6 +299,8 @@ void Field::diagnostics(bool output)
 
 //  double shift=-0.5*static_cast<double> (ngrid);
   double shift=-0.5*static_cast<double> (ngrid-1);
+  // Offset for the far field; see the same expression in DiagField::getValues.
+  double kshift=-static_cast<double> (ngrid/2);
 
   complex<double> loc;
   double loc2[2];
@@ -386,9 +388,9 @@ void Field::diagnostics(bool output)
     if (doFFT){
       fftw_execute(p);
       for (int iy=0;iy<ngrid;iy++){
-	    double dy=static_cast<double>(iy)+shift;
+	    double dy=static_cast<double>(iy)+kshift;
 	    for (int ix=0;ix<ngrid;ix++){
-	        double dx=static_cast<double>(ix)+shift;
+	        double dx=static_cast<double>(ix)+kshift;
 	        int iiy=(iy+(ngrid+1)/2) % ngrid;
 	        int iix=(ix+(ngrid+1)/2) % ngrid;
 	        int ii=iiy*ngrid+iix;

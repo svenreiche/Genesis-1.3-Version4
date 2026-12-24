@@ -727,6 +727,10 @@ void DiagField::getValues(Field *field,std::map<std::string,std::vector<double> 
  //   std::cout  << "new: " << scltheta << " " << field->xlambda << " " << ngrid << std::endl;
     double shift=-0.5*static_cast<double> (ngrid-1);
 //    double shift=-0.5*static_cast<double> (ngrid);
+    // The far field is a table of wavenumbers, which are whole multiples of the
+    // mode spacing whether ngrid is odd or even. For an odd ngrid this is the
+    // same as shift; for an even one shift is half a mode off.
+    double kshift=-static_cast<double> (ngrid/2);
 
     // global variables
     double g_pow=0;
@@ -789,9 +793,9 @@ void DiagField::getValues(Field *field,std::map<std::string,std::vector<double> 
         if (filter["fft"]){
             fftw_execute(p);
             for (int iy=0;iy<ngrid;iy++){
-                double dy=static_cast<double>(iy)+shift;
+                double dy=static_cast<double>(iy)+kshift;
                 for (int ix=0;ix<ngrid;ix++){
-                    double dx=static_cast<double>(ix)+shift;
+                    double dx=static_cast<double>(ix)+kshift;
                     int iiy=(iy+(ngrid+1)/2) % ngrid;
                     int iix=(ix+(ngrid+1)/2) % ngrid;
                     int ii=iiy*ngrid+iix;
